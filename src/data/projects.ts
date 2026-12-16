@@ -27,23 +27,6 @@ export interface Project {
 // Las capturas corresponden a las portadas públicas, sin datos de formularios.
 export const projects: Project[] = [
   {
-    slug: 'sara-contigo',
-    name: 'Sara Contigo',
-    domain: 'saracontigo.com',
-    url: 'https://saracontigo.com/',
-    description:
-      'Sitio personal de la psicóloga Sara Zapata para conocer su forma de trabajo y solicitar una cita.',
-    stack: ['Astro', 'JavaScript', 'CSS'],
-    image: sara,
-    mobile: saraMobile,
-    alt: 'Portada de Sara Contigo con el retrato de Sara y el botón rosa para agendar una cita.',
-    details: [
-      'La página presenta a Sara junto a una invitación a agendar. Más abajo, cada servicio tiene su propio acceso al formulario de contacto. Así, quien ya sabe qué necesita puede ir directo a la solicitud.',
-      'Para quienes aún tienen dudas, la sección de preguntas frecuentes explica cómo es una sesión y cuánto dura. En el móvil, el botón de reserva ocupa todo el ancho y aparece antes del retrato.',
-    ],
-    available: true,
-  },
-  {
     slug: 'psicologia-in-house',
     name: 'Psicología In House',
     domain: 'psicologiainhouse.com.co',
@@ -57,6 +40,23 @@ export const projects: Project[] = [
     details: [
       'El catálogo separa la atención infantil, de adolescentes y de adultos de las terapias de pareja y familia. Cada opción lleva al mismo formulario para solicitar una cita.',
       'El formulario permite solicitar una cita por WhatsApp. En pantallas pequeñas, un menú desplegable deja espacio para la presentación y el acceso a la agenda. Las secciones del equipo y las preguntas frecuentes ayudan a elegir una terapia.',
+    ],
+    available: true,
+  },
+  {
+    slug: 'sara-contigo',
+    name: 'Sara Contigo',
+    domain: 'saracontigo.com',
+    url: 'https://saracontigo.com/',
+    description:
+      'Sitio personal de la psicóloga Sara Zapata para conocer su forma de trabajo y solicitar una cita.',
+    stack: ['Astro', 'JavaScript', 'CSS'],
+    image: sara,
+    mobile: saraMobile,
+    alt: 'Portada de Sara Contigo con el retrato de Sara y el botón rosa para agendar una cita.',
+    details: [
+      'La página presenta a Sara junto a una invitación a agendar. Más abajo, cada servicio tiene su propio acceso al formulario de contacto. Así, quien ya sabe qué necesita puede ir directo a la solicitud.',
+      'Para quienes aún tienen dudas, la sección de preguntas frecuentes explica cómo es una sesión y cuánto dura. En el móvil, el botón de reserva ocupa todo el ancho y aparece antes del retrato.',
     ],
     available: true,
   },
