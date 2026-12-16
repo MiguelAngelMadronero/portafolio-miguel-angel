@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import InterfaceData from '../components/InterfaceData.astro';
 import Base from '../layouts/Base.astro';
 import Mascot from '../components/Mascot.astro';
 import Arrow from '../components/Arrow.astro';
@@ -10,9 +10,8 @@ import ContactBand from '../components/ContactBand.astro';
 import { work } from '../data/work';
 import { projects } from '../data/projects';
 import { path } from '../data/site';
-import portrait from '../assets/profile.webp';
 const featured = projects.filter((project) =>
-  ['sentio-psicoterapia', 'blazing-soft-b2b'].includes(project.slug),
+  ['psicologia-in-house', 'blazing-soft-b2b'].includes(project.slug),
 );
 ---
 
@@ -68,8 +67,8 @@ const featured = projects.filter((project) =>
 
   <section class="blue" id="sobre-mi">
     <div class="wrap bio">
-      <div class="portrait" data-reveal="image">
-        <Image src={portrait} alt="Miguel Ángel Madroñero" width={321} height={370} quality={90} />
+      <div class="bio-art" data-reveal="image">
+        <InterfaceData />
       </div>
       <div data-reveal>
         <p class="label">Sobre mí</p>
@@ -175,16 +174,9 @@ const featured = projects.filter((project) =>
     align-items: center;
     padding-block: var(--space);
   }
-  .portrait {
-    width: min(100%, 321px);
+  .bio-art {
+    width: min(100%, 440px);
     margin: auto;
-    transform: rotate(-5deg);
-    border: 10px solid white;
-  }
-  .portrait img {
-    width: 100%;
-    height: auto;
-    filter: grayscale(1);
   }
   .bio h2 {
     max-width: 15ch;
@@ -251,9 +243,8 @@ const featured = projects.filter((project) =>
       grid-template-columns: 1fr;
       gap: 45px;
     }
-    .portrait {
-      width: 69%;
-      max-width: 258px;
+    .bio-art {
+      width: min(87%, 300px);
     }
     .bio .actions {
       gap: 16px;

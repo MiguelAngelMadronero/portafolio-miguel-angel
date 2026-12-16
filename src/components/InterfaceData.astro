@@ -1,0 +1,86 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 460 440"
+  width="460"
+  height="440"
+  aria-hidden="true"
+  stroke="var(--ink)"
+  stroke-width="5"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  fill="var(--paper)"
+>
+  <defs>
+    <pattern id="bio-shade" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="3" cy="3" r="1.3" fill="var(--ink)" stroke="none" />
+    </pattern>
+    <path id="bio-star" d="M0-26Q3-3 22 0Q3 3 0 26Q-3 3-22 0Q-3-3 0-26Z" />
+  </defs>
+  <ellipse cx="235" cy="413" rx="128" ry="8" fill="var(--ink)" stroke="none" />
+  <g stroke="none">
+    <use href="#bio-star" transform="translate(49 113)" fill="var(--lime)" />
+    <use href="#bio-star" transform="translate(389 56) scale(.85)" />
+    <use href="#bio-star" transform="translate(411 81) scale(.37)" fill="var(--lime)" />
+    <use href="#bio-star" transform="translate(68 368) scale(.78)" />
+    <use href="#bio-star" transform="translate(400 331) scale(.64)" fill="var(--lime)" />
+  </g>
+
+  <!-- Tres discos con indicadores de actividad. -->
+  {[2, 1, 0].map((i) => (
+    <g transform={`translate(230 ${270 + i * 41})`}>
+      <path d="M-115 0v41a115 27 0 0 0 230 0V0Z" fill="var(--ink)" transform="translate(5 4)" />
+      <path d="M-115 0v41a115 27 0 0 0 230 0V0Z" />
+      <path d="M-114 0v41q0 15 55 23V0Z" fill="url(#bio-shade)" stroke="none" />
+      <ellipse rx="115" ry="27" fill="var(--sky)" />
+      <path d="M-31 47q23 3 49 0" stroke-width="8" />
+      <circle cx="80" cy="39" r="7" fill="var(--lime)" stroke-width="4" />
+      <circle cx="58" cy="43" r="5" fill="var(--ink)" stroke="none" />
+    </g>
+  ))}
+  <ellipse cx="230" cy="270" rx="68" ry="12" fill="var(--ink)" stroke="none" />
+  <g fill="none">
+    <g stroke-width="13">
+      <path id="bio-cable" d="M118 150C25 163 22 270 77 267C128 264 99 205 72 244C33 301 99 352 118 337" />
+    </g>
+    <use href="#bio-cable" stroke="var(--lime)" stroke-width="7" />
+  </g>
+  <path d="M119 323l-17 1q-8 12 0 25l17 3Z" />
+
+  <!-- Una ventana flotante con el mismo gesto de la mascota de la portada. -->
+  <g class="window">
+    <g transform="translate(0 -13) rotate(-8 223 139)">
+      <rect x="104" y="52" width="260" height="185" rx="24" fill="var(--ink)" />
+      <rect x="94" y="41" width="260" height="185" rx="23" />
+      <path d="M94 82V64a23 23 0 0 1 23-23h214a23 23 0 0 1 23 23v18Z" fill="var(--lime)" />
+      {[119,140,161].map(x => <circle cx={x} cy="62" r="6" stroke="none" fill="var(--ink)" />)}
+      <path d="M310 62h21" />
+      <g fill="var(--ink)" stroke="none">
+        <ellipse cx="202" cy="136" rx="10" ry="23" />
+        <ellipse cx="248" cy="136" rx="10" ry="23" />
+      </g>
+      <path d="M178 164c20 44 76 44 96 0m-103 3 13-7m84 0 13 7" fill="none" stroke-width="6" />
+      <path d="M150 157l-6 9m19-9-6 9m140-9-6 9m19-9-6 9" stroke="var(--blue)" stroke-width="4" />
+    </g>
+  </g>
+  <g transform="translate(334 125) rotate(-12)">
+    <path d="M0 0 94 68 54 72 72 114 44 125 27 82 0 107Z" fill="var(--ink)" transform="translate(6 6)" />
+    <path d="M0 0 94 68 54 72 72 114 44 125 27 82 0 107Z" fill="var(--lime)" />
+    <path d="M-8-15l-9-21M9-13l13-16M-15 1l-17-5" fill="none" />
+  </g>
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .window {
+      animation: float 4s ease-in-out infinite;
+    }
+  }
+  @keyframes float {
+    50% { transform: translateY(-7px); }
+  }
+</style>
