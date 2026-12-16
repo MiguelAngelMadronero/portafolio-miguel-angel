@@ -1,0 +1,168 @@
+---
+import Base from '../layouts/Base.astro';
+import { author } from '../data/site';
+import Arrow from '../components/Arrow.astro';
+---
+
+<Base
+  title="Contacto · Propuestas de trabajo y proyectos web"
+  type="ContactPage"
+  description="Contacta a Miguel Ángel Madroñero para oportunidades como Software Developer y proyectos web freelance. Correo electrónico, LinkedIn y GitHub."
+>
+  <section class="wrap contact">
+    <header>
+      <div>
+        <p class="label">Contacto &nbsp;/&nbsp; Colombia</p>
+        <h1 class="page-title">
+          Hablemos<span class="ink-blue">.</span>
+        </h1>
+        <p class="lead">
+          ¿Buscas un desarrollador para tu equipo o necesitas una web para tu negocio? Cuéntame qué
+          tienes en mente y cómo puedo ayudarte.
+        </p>
+      </div>
+      <svg
+        class="mail"
+        viewBox="0 0 430 340"
+        aria-hidden="true"
+        fill="none"
+        stroke="var(--ink)"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="5"
+      >
+        <path d="M15 293q47-93 108-56c32 21-26 68-51 25-25-42 18-88 68-86" stroke-dasharray="8 13" />
+        <path d="m283 56 2-26m20 28 15-22m-1 40 27-11" />
+        <g class="letter" transform="rotate(-18 260 185)">
+          <rect x="135" y="112" width="238" height="156" rx="14" fill="var(--ink)" />
+          <rect x="126" y="102" width="238" height="156" rx="14" fill="var(--blue)" />
+          <path d="m132 252 95-79q18-15 36 0l95 79" fill="var(--blue)" />
+          <path d="m131 108 96 81q18 15 36 0l96-81q-3-6-12-6H147q-11 0-16 6Z" fill="#fbfaf6" />
+          <circle cx="245" cy="188" r="33" fill="var(--lime)" />
+          <path d="M231 192q14 18 28 0m-21-17v8m14-8v8" stroke-width="4" />
+        </g>
+        <path
+          d="M95 53q0 34 31 35-31 3-31 37-3-34-31-37 29-2 31-35Zm276 173q1 30 27 32-26 3-27 32-3-29-27-32 24-2 27-32Z"
+          stroke="var(--blue)"
+          fill="var(--blue)"
+          stroke-width="2"
+        />
+      </svg>
+    </header>
+    <div class="contact-list">
+      <a class="email blue" href={'mailto:' + author.email}>
+        <span>{author.email}</span>
+        <Arrow size={64} />
+      </a>
+      <a href={author.linkedin}>
+        LinkedIn <Arrow size={36} />
+      </a>
+      <a href={author.github}>
+        GitHub <Arrow size={36} />
+      </a>
+    </div>
+  </section>
+</Base>
+<style>
+  .contact {
+    padding-block: clamp(62px, 6vw, 128px) 44px;
+  }
+  header {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 3%;
+    align-items: center;
+    margin-bottom: clamp(46px, 6vw, 96px);
+  }
+  h1 {
+    font-size: clamp(65px, 9.7vw, 170px);
+    margin: 23px 0 28px;
+    letter-spacing: -0.08em;
+  }
+  .lead {
+    max-width: 44ch;
+  }
+  .mail {
+    width: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .letter {
+      animation: fly var(--gesture) var(--ease) both;
+      transition: translate var(--short) var(--ease);
+    }
+    .mail:hover .letter {
+      translate: 6px -9px;
+    }
+  }
+  @keyframes fly {
+    from {
+      translate: -8% 8%;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+  .contact-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 4%;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 30px;
+    font-size: clamp(24px, 3vw, 47px);
+    font-weight: 580;
+    letter-spacing: -0.055em;
+    transition: color var(--short);
+    border-bottom: 1px solid var(--line);
+  }
+  a:hover {
+    color: var(--blue);
+  }
+  a:hover :global(svg) {
+    transform: translate(3px, -3px);
+  }
+  .email {
+    grid-column: 1/-1;
+    padding: clamp(25px, 3.3vw, 64px);
+    font-size: clamp(21px, 5.2vw, 90px);
+    line-height: 1.2;
+    border-radius: 12px;
+    border: 0;
+  }
+  .email:hover {
+    color: var(--lime);
+  }
+  .email :global(svg) {
+    width: clamp(25px, 5vw, 80px);
+  }
+  @media (max-width: 760px) {
+    .contact {
+      padding-block: 42px 18px;
+    }
+    header {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-size: clamp(48px, 14vw, 90px);
+    }
+    .mail {
+      width: min(73%, 310px);
+      margin: auto;
+    }
+    .email {
+      font-size: 5.95vw;
+      padding: 24px 16px;
+    }
+    a {
+      padding-block: 22px;
+    }
+    a :global(svg) {
+      width: 24px;
+    }
+  }
+</style>

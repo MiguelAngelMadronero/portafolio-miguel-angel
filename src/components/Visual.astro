@@ -1,0 +1,167 @@
+---
+import type { CaseStudy } from '../data/work';
+
+interface Props {
+  item: CaseStudy;
+}
+
+const { item } = Astro.props;
+---
+
+<svg
+  class="case-art"
+  viewBox="0 0 800 500"
+  width="800"
+  height="500"
+  role="img"
+  aria-label={item.diagramAlt}
+  focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+  stroke="#0d1633"
+  stroke-width="5"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+>
+  {item.visual === 'import' && (
+    <g>
+      <path fill="#dce4ff" stroke="none" d="M0 0h800v500H0z" />
+      <path stroke="#1942ef" d="m129 240-50 9m61 18-30 6m38 20-66 12" />
+      <g transform="rotate(-10 391 248)">
+        <path fill="#0d1633" d="M207 101h304l76 76v234H207z" />
+        <path fill="#1942ef" d="M194 89h304l76 76v234H194z" />
+        <path fill="#fff" d="M181 77h304l76 76v234H181z" />
+        <path fill="#b9f76d" d="M485 77v76h76z" />
+        <path stroke-width="14" d="M221 121h109" />
+        <path stroke="#1942ef" stroke-width="14" d="M360 121h31" />
+        <path fill="#dce4ff" d="M222 176h299v169H222z" />
+        <path fill="#1942ef" d="M222 176h299v42H222z" />
+        <path fill="#fff" d="M286 218h235v127H286z" />
+        <path fill="none" d="M286 176v169m116-169v169M222 260h299m-299 42h299" />
+        <path stroke-width="8" d="M248 239h12m-12 42h12m-12 43h12" />
+      </g>
+      <circle cx="553" cy="342" r="84" fill="#0d1633" />
+      <circle cx="545" cy="332" r="84" fill="#b9f76d" />
+      <path fill="none" stroke-width="20" d="m504 331 28 27 55-58" />
+      <path fill="#1942ef" stroke="none" d="M636 95q4 47 48 50-44 4-48 50-4-46-48-50 44-3 48-50Z" />
+    </g>
+  )}
+  {item.visual === 'calendar' && (
+    <g>
+      <path fill="#1942ef" stroke="none" d="M0 0h800v500H0z" />
+      <path
+        stroke="#fff"
+        fill="none"
+        d="m112 265-39-3m49 33-35 10m45 14-18 15m514-169 31-23m-19 50 45-8"
+      />
+      <g transform="rotate(8 395 247)">
+        <path fill="#0d1633" d="M188 124h412v284H188z" />
+        <path fill="#dce4ff" d="M181 114h412v284H181z" />
+        <path fill="#fff" d="M174 104h412v284H174z" />
+        <path fill="#b9f76d" d="M174 104h412v69H174z" />
+        <path stroke-width="21" d="M244 78v53m91-53v53m91-53v53m91-53v53" />
+        <path stroke="#fff" stroke-width="10" d="M244 78v53m91-53v53m91-53v53m91-53v53" />
+        <path fill="#dce4ff" stroke="none" d="M207 205h51v152h-51zm296 0h50v152h-50z" />
+        <path
+          fill="none"
+          stroke-width="3.5"
+          d="M207 205h346v152H207zM207 256h346m-346 51h346M257 205v152m49-152v152m49-152v152m50-152v152m49-152v152m49-152v152"
+        />
+        <circle cx="331" cy="281" r="36" fill="#1942ef" />
+        <path stroke="#fff" stroke-width="8" fill="none" d="m315 281 10 10 21-23" />
+      </g>
+      <circle cx="563" cy="315" r="93" fill="#0d1633" />
+      <circle cx="555" cy="305" r="93" fill="#b9f76d" />
+      <path d="M555 229v10m0 132v10m-76-76h10m132 0h10" stroke-width="6" />
+      <path fill="none" stroke-width="12" d="M555 261v44l36 18" />
+      <circle cx="555" cy="305" r="11" fill="#0d1633" />
+    </g>
+  )}
+  {item.visual === 'progress' && (
+    <g>
+      <path fill="#b9f76d" stroke="none" d="M0 0h800v500H0z" />
+      <path fill="none" stroke-width="4" d="M117 391 605 268l94 40-487 123z" />
+      <path fill="#fff" d="m502 125 82-21 62 27v150l-82 21-62-27z" />
+      <path fill="#1942ef" d="m502 125 62 26v151l-62-27z" />
+      <path fill="#dce4ff" d="m564 151 82-20v150l-82 21z" />
+      <path fill="#fff" d="m386 220 82-21 62 27v84l-82 21-62-27z" />
+      <path fill="#0d1633" d="m386 220 62 26v85l-62-27z" />
+      <path fill="#1942ef" d="m448 246 82-20v84l-82 21z" />
+      <path fill="#fff" d="m270 217 82-21 62 27v116l-82 21-62-27z" />
+      <path fill="#1942ef" d="m270 217 62 26v117l-62-27z" />
+      <path fill="#dce4ff" d="m332 243 82-20v116l-82 21z" />
+      <path fill="#fff" d="m154 284 82-21 62 27v78l-82 21-62-27z" />
+      <path fill="#1942ef" d="m216 310 82-20v78l-82 21z" />
+      <path fill="#0d1633" d="m154 284 62 26v79l-62-27z" />
+      <path
+        fill="none"
+        stroke="#1942ef"
+        stroke-width="15"
+        d="m170 210 123-88 83 31 110-86m-60 3 60-3-16 60"
+      />
+      <path fill="#0d1633" stroke="none" d="M661 326q4 41 42 44-38 4-42 44-4-40-42-44 38-3 42-44Z" />
+    </g>
+  )}
+  {item.visual === 'quality' && (
+    <g>
+      <path fill="#0d1633" stroke="none" d="M0 0h800v500H0z" />
+      <g transform="rotate(-8 360 250)">
+        <path fill="#1942ef" d="M184 95h300v322H184z" />
+        <path fill="#dce4ff" d="M200 83h300v322H200z" />
+        <path fill="#fff" d="M216 71h232l68 68v254H216z" />
+        <path fill="#b9f76d" d="M448 71v68h68z" />
+        <path stroke-width="14" d="M254 119h115" />
+        <path fill="#dce4ff" d="M255 165h41v41h-41zm0 68h41v41h-41zm0 68h41v41h-41z" />
+        <path
+          fill="none"
+          stroke-width="7"
+          stroke="#1942ef"
+          d="m265 186 8 8 19-24m-27 84 8 8 19-24m-27 84 8 8 19-24"
+        />
+        <path stroke-width="9" d="M328 177h126m-126 17h82m-82 51h96m-96 17h126m-126 51h140m-140 17h66" />
+      </g>
+      <path fill="#b9f76d" d="m548 282 97 82q17 15 1 33l-8 9q-14 15-32-1l-87-91z" />
+      <circle fill="#1942ef" cx="482" cy="239" r="115" />
+      <circle fill="#dce4ff" cx="482" cy="239" r="93" />
+      <path stroke="#fff" fill="none" stroke-width="9" d="M413 238q5-55 59-67" />
+      <path fill="none" stroke-width="18" d="m444 241 27 28 53-61" />
+      <path stroke="#b9f76d" d="m588 99 14-27m8 46 31-18m-15 45 27-2" />
+    </g>
+  )}
+  {item.visual === 'interface' && (
+    <g>
+      <path fill="#f8f7f3" stroke="none" d="M0 0h800v500H0z" />
+      <g transform="rotate(-6 376 228)">
+        <path fill="#0d1633" d="M154 101h425v272H154z" />
+        <path fill="#fff" d="M143 88h425v272H143z" />
+        <path fill="#1942ef" d="M143 88h425v60H143z" />
+        <path stroke="#fff" stroke-width="14" stroke-dasharray="0 24" d="M173 118h54" />
+        <path fill="#dce4ff" d="M143 148h125v212H143z" />
+        <circle cx="205" cy="202" r="20" fill="#b9f76d" />
+        <path fill="#1942ef" d="M169 264a36 36 0 0 1 72 0Z" />
+        <path stroke-width="9" d="M182 303h46m-46 19h30M301 193h111" />
+        <path stroke="#1942ef" stroke-width="13" d="M303 232h171m-171 37h99m-99 37h141" />
+      </g>
+      <g transform="rotate(8 520 294)">
+        <path fill="#0d1633" d="M410 174h254v225H410z" />
+        <path fill="#b9f76d" d="M400 163h254v225H400z" />
+        <path stroke-width="11" d="M432 202h69" />
+        <path fill="#fff" d="M431 230h192v46H431z" />
+        <path stroke-width="7" d="M449 253h73" />
+        <path fill="#1942ef" d="M431 302h109v53H431z" />
+        <path stroke="#fff" fill="none" stroke-width="7" d="M466 328h40m-13-13 13 13-13 13" />
+      </g>
+      <path fill="#0d1633" d="m554 304 105 67-48 7-22 44z" />
+      <path fill="#fff" d="m545 296 105 67-48 7-22 44z" />
+      <path stroke="#1942ef" d="m622 119 16-37m6 57 38-19m-17 45h31" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .case-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+  }
+</style>

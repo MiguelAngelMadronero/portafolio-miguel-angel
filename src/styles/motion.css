@@ -1,0 +1,117 @@
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 190ms;
+  --short: 360ms;
+  --reveal: 680ms;
+  --intro: 1200ms;
+  --gesture: 850ms;
+  --stagger: 90ms;
+}
+
+/* The browser owns each document. Unsupported browsers keep normal MPA navigation. */
+@view-transition {
+  navigation: auto;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes enter-page {
+  from {
+    clip-path: ellipse(0 90% at 110% 60%);
+  }
+  to {
+    clip-path: ellipse(135% 130% at 110% 60%);
+  }
+}
+@keyframes exit-page {
+  to {
+    transform: translateX(-4%);
+    opacity: 0;
+  }
+}
+@keyframes previous-page {
+  from {
+    clip-path: ellipse(0 90% at -10% 60%);
+  }
+  to {
+    clip-path: ellipse(135% 130% at -10% 60%);
+  }
+}
+@keyframes exit-previous {
+  to {
+    transform: translateX(4%);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition {
+    background: var(--blue);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(root) {
+    animation: exit-page var(--short) ease-out both;
+  }
+  ::view-transition-new(root) {
+    animation: enter-page var(--short) cubic-bezier(0.45, 0, 0.22, 1) both;
+  }
+  :root[data-back]::view-transition-new(root) {
+    animation-name: previous-page;
+  }
+  :root[data-back]::view-transition-old(root) {
+    animation-name: exit-previous;
+  }
+  ::view-transition-group(masthead) {
+    z-index: 5;
+    animation-duration: var(--short);
+  }
+  ::view-transition-group(selected-art) {
+    animation-duration: calc(var(--short) + var(--stagger));
+    animation-timing-function: var(--ease);
+  }
+  [data-reveal] {
+    transition:
+      opacity var(--reveal) var(--ease),
+      transform var(--reveal) var(--ease),
+      clip-path var(--reveal) var(--ease);
+  }
+  [data-waiting]:not(:focus-within, :target) {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: none;
+  }
+  [data-reveal='image'][data-waiting]:not(:focus-within) {
+    clip-path: inset(8% 0 18% 0);
+    transform: none;
+  }
+  [data-reveal='image'] {
+    clip-path: inset(0);
+  }
+  .page-title {
+    animation: rise var(--reveal) var(--ease) both;
+  }
+  html[data-welcome] .page-title {
+    animation-delay: calc(var(--intro) * 0.54);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

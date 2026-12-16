@@ -1,0 +1,62 @@
+---
+import { author } from '../data/site';
+import Arrow from './Arrow.astro';
+---
+
+<footer class="wrap foot">
+  <span>
+    © {new Date().getFullYear()} {author.name}
+  </span>
+  <div>
+    <a href={author.linkedin}>
+      LinkedIn <Arrow size={16} />
+    </a>
+    <a href={author.github}>
+      GitHub <Arrow size={16} />
+    </a>
+    <a href="#inicio">
+      Volver arriba <Arrow direction="up" size={16} />
+    </a>
+  </div>
+</footer>
+<style>
+  .foot,
+  .foot div,
+  .foot a {
+    display: flex;
+    align-items: center;
+  }
+  .foot {
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 34px;
+    font-size: 14px;
+    letter-spacing: -0.015em;
+    color: var(--muted);
+  }
+  .foot div {
+    gap: clamp(16px, 2.2vw, 40px);
+  }
+  .foot a {
+    font-weight: 600;
+    color: var(--ink);
+    gap: 4px;
+    min-height: 44px;
+  }
+  .foot a:hover {
+    color: var(--blue);
+  }
+  @media (max-width: 760px) {
+    .foot {
+      font-size: 13px;
+      flex-direction: column-reverse;
+      gap: 4px;
+      padding-block: 22px;
+    }
+    .foot div {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+  }
+</style>

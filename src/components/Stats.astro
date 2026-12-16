@@ -1,0 +1,138 @@
+<section class="wrap stats" aria-label="Experiencia en cifras">
+  <div>
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M4 15 24 5l20 10-20 10L4 15Zm0 9 20 10 20-10M4 33l20 10 20-10" />
+    </svg>
+    <strong>
+      2<span>+</span>
+    </strong>
+    <p>
+      Años de experiencia
+      <br />
+      en producción
+    </p>
+  </div>
+  <div>
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="19" cy="16" r="8" />
+      <path d="M4 40v-3a11 11 0 0 1 11-10h8a11 11 0 0 1 11 10v3M32 9a8 8 0 0 1 0 15m4 4q9 2 8 12" />
+    </svg>
+    <strong>1.000</strong>
+    <p>
+      Usuarios por archivo
+      <br />
+      de Excel
+    </p>
+  </div>
+  <div>
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="20" />
+      <ellipse cx="24" cy="24" rx="9" ry="20" />
+      <path d="M5 18h38M5 30h38" />
+    </svg>
+    <strong>6</strong>
+    <p>
+      Proyectos web
+      <br />
+      freelance
+    </p>
+  </div>
+</section>
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1.14fr 0.94fr;
+    padding-block: clamp(28px, 2.65vw, 46px);
+    border-block: 1px solid var(--line);
+  }
+  div {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 1.4vw, 26px);
+  }
+  div:not(:first-child) {
+    border-left: 1px solid var(--line);
+    justify-content: center;
+  }
+  div:last-child {
+    padding-left: 4%;
+  }
+  strong {
+    font-size: clamp(43px, 4.25vw, 78px);
+    font-weight: 680;
+    letter-spacing: -0.075em;
+    line-height: 1.1;
+  }
+  span {
+    color: var(--blue);
+  }
+  svg {
+    width: clamp(35px, 3.1vw, 54px);
+    stroke: var(--blue);
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.75;
+  }
+  p {
+    font-size: clamp(14px, 1.13vw, 19px);
+    line-height: 1.34;
+    font-weight: 510;
+    color: #353949;
+  }
+  @media (max-width: 1060px) {
+    .stats {
+      grid-template-columns: 1fr 1.12fr 0.92fr;
+    }
+    div {
+      gap: 10px;
+    }
+    p {
+      font-size: 13px;
+    }
+    strong {
+      font-size: 36px;
+    }
+    svg {
+      width: 30px;
+    }
+  }
+  @media (max-width: 900px) {
+    div {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    div:last-child {
+      padding: 0;
+    }
+    p {
+      width: 100%;
+      text-align: center;
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 600px) {
+    .stats {
+      width: calc(100% - 30px);
+      grid-template-columns: 1fr 1.13fr 1fr;
+      padding-block: 24px;
+    }
+    div {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 8px;
+      padding-inline: 5px;
+      justify-content: start !important;
+    }
+    strong {
+      font-size: clamp(31px, 8.3vw, 38px);
+    }
+    p {
+      font-size: clamp(12px, 3vw, 14px);
+      line-height: 1.35;
+    }
+    svg {
+      width: 27px;
+    }
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import CaseGrid from '../../components/CaseGrid.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { work } from '../../data/work';
+---
+
+<Base
+  title="Casos de estudio de software en producción"
+  description="Cinco casos de desarrollo Full Stack en producción. Importación desde Excel, agendamiento con Django, reportes con Celery, pruebas automatizadas y React."
+  type="CollectionPage"
+>
+  <section class="wrap">
+    <header class="page-head">
+      <p class="label">Trabajo en producción</p>
+      <h1 class="page-title">
+        Casos de <span class="ink-blue">estudio.</span>
+      </h1>
+      <p>
+        Cómo resolví problemas de datos, reservas e interfaces en aplicaciones que ya estaban en uso.
+      </p>
+    </header>
+    <CaseGrid items={work} />
+  </section>
+  <ContactBand />
+</Base>
+<style>
+  section {
+    padding-bottom: var(--space);
+  }
+  @media (min-width: 1000px) {
+    .page-head {
+      display: grid;
+      grid-template-columns: 1.65fr 0.8fr;
+      align-items: end;
+      gap: 0 5%;
+    }
+    .label {
+      grid-column: 1/-1;
+    }
+    .page-head h1 {
+      margin-bottom: 0;
+    }
+    .page-head p:last-child {
+      padding-bottom: 0.3em;
+    }
+  }
+</style>

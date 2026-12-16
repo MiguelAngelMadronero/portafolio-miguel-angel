@@ -1,0 +1,193 @@
+---
+import { menu, path } from '../data/site';
+import Mark from './Mark.astro';
+import Arrow from './Arrow.astro';
+const active = (route: string) =>
+  Astro.url.pathname === path(route)
+    ? 'page'
+    : route && Astro.url.pathname.startsWith(path(route))
+      ? 'location'
+      : undefined;
+---
+
+<header class="header" id="inicio">
+  <div class="wrap bar">
+    <a class="logo" href={path()} aria-label="Miguel Ángel Madroñero, inicio">
+      <Mark />
+    </a>
+    <nav class="primary-nav" aria-label="Principal">
+      {menu.map(([route, label]) => (
+        <a href={path(route)} aria-current={active(route)}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <a class="btn contact-btn" href={path('contacto')} aria-current={active('contacto')}>
+      Hablemos <Arrow size={19} />
+    </a>
+    <details class="mobile-nav">
+      <summary aria-label="Menú de navegación">
+        <span></span>
+        <span></span>
+      </summary>
+      <nav aria-label="Principal móvil">
+        {menu.map(([route, label]) => (
+          <a href={path(route)} aria-current={active(route)}>
+            {label}
+            <Arrow direction="right" />
+          </a>
+        ))}
+        <a href={path('contacto')} aria-current={active('contacto')}>
+          Contacto <Arrow />
+        </a>
+      </nav>
+    </details>
+  </div>
+</header>
+<style>
+  .header {
+    position: relative;
+    z-index: 5;
+    view-transition-name: masthead;
+    background: var(--paper);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: clamp(86px, 7.5vw, 116px);
+    gap: 25px;
+  }
+  .logo {
+    width: 86px;
+    display: flex;
+    color: var(--blue);
+    transition: transform var(--fast);
+  }
+  .logo:hover {
+    transform: rotate(-5deg);
+  }
+  .primary-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 3.05vw, 54px);
+    margin-left: 4vw;
+  }
+  nav a {
+    font-size: clamp(15px, 1.12vw, 18px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    padding: 12px 0;
+    position: relative;
+    transition: color var(--fast);
+  }
+  nav a[aria-current],
+  nav a:hover {
+    color: var(--blue);
+  }
+  .primary-nav a:before {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    top: calc(50% - 3px);
+    left: -12px;
+    background: var(--blue);
+    border-radius: 50%;
+    transform: scale(0);
+    transition: transform var(--fast);
+  }
+  .primary-nav a[aria-current]:before,
+  .primary-nav a:hover:before {
+    transform: scale(1);
+  }
+  .contact-btn {
+    min-height: 48px;
+    padding: 0 23px;
+    gap: 13px;
+  }
+  .mobile-nav {
+    display: none;
+  }
+  @media (max-width: 920px) {
+    .bar {
+      gap: 18px;
+    }
+    .primary-nav {
+      gap: 22px;
+      margin-left: 0;
+    }
+    .logo {
+      width: 71px;
+    }
+    .contact-btn {
+      padding: 0 18px;
+      min-height: 44px;
+      font-size: 14px;
+      gap: 9px;
+    }
+  }
+  @media (max-width: 760px) {
+    .bar {
+      min-height: 78px;
+      gap: 14px;
+    }
+    .logo {
+      width: 68px;
+    }
+    .primary-nav {
+      display: none;
+    }
+    .contact-btn {
+      margin-left: auto;
+      min-height: 42px;
+      padding: 0 17px;
+    }
+    .mobile-nav {
+      display: block;
+    }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      display: grid;
+      place-content: center;
+      gap: 6px;
+      width: 44px;
+      height: 44px;
+      margin-right: -9px;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    summary span {
+      width: 25px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--ink);
+      transition: transform var(--fast);
+    }
+    [open] summary span:first-child {
+      transform: translateY(4px) rotate(45deg);
+    }
+    [open] summary span:last-child {
+      transform: translateY(-4px) rotate(-45deg);
+    }
+    .mobile-nav nav {
+      position: absolute;
+      top: 100%;
+      inset-inline: 0;
+      background: var(--paper);
+      padding: 0 var(--gutter) 24px;
+      border-bottom: 2px solid var(--ink);
+      animation: rise var(--short) var(--ease);
+    }
+    .mobile-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding: 13px 0;
+      font-size: 22px;
+    }
+  }
+</style>

@@ -1,0 +1,184 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { roles } from '../content/trajectory';
+import { path } from '../data/site';
+---
+
+<Base
+  title="Experiencia profesional en desarrollo Full Stack"
+  description="Trayectoria de Miguel Ángel Madroñero en Blazing Soft y como desarrollador freelance. Aplicaciones web en producción con Python, Django, React y Astro."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <div>
+        <p class="label">Trayectoria profesional</p>
+        <h1 class="page-title">
+          Experiencia<span class="ink-blue">.</span>
+        </h1>
+        <p>
+          Más de dos años trabajando en aplicaciones web en producción, desde el backend en Python y
+          Django hasta las interfaces con React y TypeScript.
+        </p>
+      </div>
+      <svg
+        class="layers"
+        viewBox="0 0 300 245"
+        stroke="var(--ink)"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        stroke-width="4"
+        aria-hidden="true"
+      >
+        {[2, 1, 0].map((n) => (
+          <g transform={`translate(0 ${n * 44})`}>
+            <path d="m20 74 142-60 117 55v14l-139 63L20 89Z" fill="var(--ink)" />
+            <path d="m20 74 142-60 117 55-139 63Z" fill={['var(--blue)', 'var(--sky)', 'white'][n]} />
+            {n === 0 && (
+              <path
+                d="m130 58-35 15 32 12m50-27 30 13-34 16m-32 7 20-46"
+                fill="none"
+                stroke="white"
+                stroke-width="7"
+              />
+            )}
+          </g>
+        ))}
+      </svg>
+    </header>
+    <ol>
+      {roles.map((item) => (
+        <li class="job" data-reveal>
+          <div class="year">
+            <span>{item.date}</span>
+          </div>
+          <section>
+            <p class="label">{item.company}</p>
+            <h2>{item.role}</h2>
+            <p class="lead">{item.description}</p>
+            <h3>Responsabilidades</h3>
+            <ul class="tasks">
+              {item.tasks.map((task) => (
+                <li>
+                  <p>{task}</p>
+                </li>
+              ))}
+            </ul>
+            <h3>Resultados</h3>
+            <p>{item.result}</p>
+            <ul class="tags" aria-label="Tecnologías">
+              {item.stack.map((tech) => (
+                <li>{tech}</li>
+              ))}
+            </ul>
+            <a class="link" href={path(item.route)}>
+              {item.action} <Arrow direction="right" />
+            </a>
+          </section>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <ContactBand />
+</Base>
+<style>
+  .page-head {
+    display: grid;
+    grid-template-columns: 1fr 24%;
+    align-items: center;
+    gap: 5%;
+  }
+  .layers {
+    width: 100%;
+    transform: rotate(-8deg);
+  }
+  .layers g {
+    transition: translate var(--short) var(--ease);
+  }
+  .layers:hover g:last-child {
+    translate: 0 -8px;
+  }
+  .layers:hover g:first-child {
+    translate: 0 8px;
+  }
+  .job {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    gap: 5%;
+    border-top: 1px solid var(--line);
+    padding-block: clamp(46px, 6vw, 96px);
+  }
+  .year {
+    position: relative;
+    border-left: 1px solid var(--blue);
+    margin-left: 8px;
+  }
+  .year span {
+    position: sticky;
+    top: 36px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-left: -8px;
+    background: var(--paper);
+    font-size: clamp(19px, 2vw, 36px);
+    font-weight: 620;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+  .year span:before {
+    content: '';
+    width: 15px;
+    height: 15px;
+    background: var(--blue);
+    border-radius: 50%;
+  }
+  h2 {
+    margin: 16px 0 24px;
+    font-size: clamp(43px, 4.8vw, 82px);
+  }
+  h3 {
+    font-size: clamp(23px, 1.9vw, 34px);
+    margin-block: 36px 14px;
+    letter-spacing: -0.04em;
+  }
+  .tasks {
+    display: grid;
+    gap: 16px;
+    list-style: disc;
+    margin-left: 1.1em;
+  }
+  .tasks li::marker {
+    color: var(--blue);
+  }
+  .tags {
+    margin-top: 30px;
+  }
+  .link {
+    margin-top: 24px;
+    color: var(--blue);
+  }
+  @media (max-width: 760px) {
+    .page-head,
+    .job {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .layers {
+      width: 160px;
+      justify-self: center;
+    }
+    .year {
+      border: 0;
+    }
+    .year span {
+      position: static;
+      gap: 10px;
+      font-size: 21px;
+    }
+    h2 {
+      font-size: 38px;
+    }
+  }
+</style>
