@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://miguelangelmadronero.github.io/portafolio-miguel-angel/sitemap.xml
