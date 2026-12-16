@@ -1,0 +1,264 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ContactBand from '../components/ContactBand.astro';
+import Arrow from '../components/Arrow.astro';
+import { path } from '../data/site';
+import { skills } from '../data/work';
+import { education } from '../content/trajectory';
+import profile from '../assets/profile.webp';
+---
+
+<Base
+  title="Sobre mí · Desarrollador de software en Colombia"
+  description="Conoce mi trayectoria desde el frontend hasta el desarrollo Full Stack con Python y Django. Formación, herramientas, idiomas y mi forma de trabajar en equipo."
+  type="ProfilePage"
+>
+  <header class="wrap page-head">
+    <div>
+      <p class="label">Sobre mí &nbsp; / &nbsp; Colombia</p>
+      <h1 class="page-title">
+        Hola, soy <span class="ink-blue">Miguel.</span>
+      </h1>
+      <p>
+        Soy desarrollador de software. Me gusta entender qué pasa entre el momento en que alguien pulsa
+        un botón y el momento en que recibe una respuesta.
+      </p>
+    </div>
+    <figure>
+      <Image
+        src={profile}
+        alt="Retrato de Miguel Ángel Madroñero"
+        width={321}
+        height={370}
+        loading="eager"
+        fetchpriority="high"
+        quality={95}
+      />
+      <svg viewBox="0 0 450 465" aria-hidden="true" fill="var(--blue)">
+        <path d="M54 11q4 45 45 48-41 6-45 52Q48 64 8 59q40-6 46-48Z" />
+        <path
+          d="M390 332q7 57 56 61-49 4-56 61-6-57-55-61 49-5 55-61Z"
+          stroke="var(--paper)"
+          stroke-width="5"
+        />
+        <path
+          d="m380 42 12-30m6 45 27-19m-17 38 30-3"
+          fill="none"
+          stroke="var(--ink)"
+          stroke-width="6"
+          stroke-linecap="round"
+        />
+      </svg>
+    </figure>
+  </header>
+  <section class="wrap story">
+    <h2>
+      Cómo llegué al <span class="ink-blue">desarrollo.</span>
+    </h2>
+    <div data-reveal>
+      <p>
+        Mientras estudiaba Ingeniería Eléctrica en la Universidad del Norte, hice un diplomado en
+        desarrollo web con Misión TIC. Me interesaba el diseño de interfaces y seguí formándome en
+        frontend con Alura.
+      </p>
+      <p>
+        En 2024 me formé en desarrollo Full Stack con Java en Generation Colombia. En Blazing Soft
+        trabajé con Python y Django en aplicaciones en producción. Desde 2025 también desarrollo sitios
+        web por mi cuenta.
+      </p>
+      <p>Fuera del código, disfruto tocar el piano y hacer fotografía.</p>
+      <a class="link" href={path('experiencia')}>
+        Recorrer mi experiencia <Arrow direction="right" />
+      </a>
+    </div>
+  </section>
+  <section class="blue">
+    <div class="wrap philosophy" data-reveal>
+      <p class="label">Mi forma de trabajar</p>
+      <h2>Primero entiendo el problema. Después elijo las herramientas.</h2>
+      <p>
+        En equipo, empiezo por aclarar qué necesita hacer la persona que usará el sistema. Defino las
+        reglas con ejemplos, pienso en los casos límite y los convierto en validaciones y pruebas que
+        podamos mantener.
+      </p>
+    </div>
+  </section>
+  <section class="wrap section skills" id="stack">
+    <h2>
+      Habilidades<span class="ink-blue">.</span>
+    </h2>
+    <dl>
+      {[
+        ...skills,
+        [
+          'Trabajo en equipo',
+          'Colaboración remota',
+          'Resolución de problemas',
+          'Orientación a resultados',
+        ],
+        ['Idiomas', 'Español nativo', 'Inglés · EF SET C1 (2024)'],
+      ].map(([title, ...items]) => (
+        <div data-reveal>
+          <dt>{title}</dt>
+          <dd>
+            <ul>
+              {items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+  <section class="wrap education">
+    <h2>
+      Formación<span class="ink-blue">.</span>
+    </h2>
+    <ol>
+      {education.map(([date, name, institution]) => (
+        <li data-reveal>
+          <h3>{name}</h3>
+          <p>
+            {institution}
+            {date && ' · ' + date}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <ContactBand />
+</Base>
+<style>
+  .page-head,
+  .story,
+  .education {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+    align-items: center;
+  }
+  .page-head h1 {
+    font-size: clamp(67px, 8.3vw, 142px);
+    line-height: 0.95;
+    max-width: 8ch;
+  }
+  .page-head figure {
+    justify-self: center;
+    width: min(90%, 420px);
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 450/465;
+  }
+  figure img {
+    width: 76%;
+    height: auto;
+    transform: rotate(5deg);
+    box-shadow: 12px 12px var(--blue);
+    border: 2px solid var(--ink);
+  }
+  figure svg {
+    position: absolute;
+    width: 100%;
+    inset: 0;
+  }
+  .story,
+  .education {
+    align-items: start;
+    grid-template-columns: 35% 1fr;
+    padding-block: var(--space);
+    border-top: 1px solid var(--line);
+  }
+  .story p + p {
+    margin-top: 18px;
+  }
+  .story h2,
+  .education h2 {
+    font-size: clamp(40px, 4.5vw, 78px);
+  }
+  .link {
+    margin-top: 22px;
+    color: var(--blue);
+  }
+  .philosophy {
+    padding-block: var(--space);
+  }
+  .philosophy h2 {
+    font-size: clamp(39px, 5.3vw, 90px);
+    max-width: 26ch;
+    margin: 26px 0 33px;
+  }
+  .philosophy p:last-child {
+    margin-left: auto;
+    max-width: 53ch;
+  }
+  dl {
+    margin-top: 44px;
+  }
+  dl > div {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    gap: 8%;
+    border-top: 1px solid var(--line);
+    padding-block: 30px;
+  }
+  dt,
+  h3 {
+    font-size: clamp(24px, 2.15vw, 38px);
+    font-weight: 630;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 0;
+  }
+  ul li {
+    font-size: clamp(17px, 1.5vw, 26px);
+    letter-spacing: -0.03em;
+    line-height: 1.45;
+  }
+  ul li:not(:last-child)::after {
+    content: ' / ';
+    white-space: pre;
+    color: var(--blue);
+    margin-inline: 0.3em;
+  }
+  ol li + li {
+    border-top: 1px solid var(--line);
+    padding-top: 25px;
+    margin-top: 25px;
+  }
+  ol p {
+    margin-top: 10px;
+  }
+  @media (max-width: 760px) {
+    .page-head,
+    .story,
+    .education,
+    dl > div {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+    .page-head h1 {
+      font-size: clamp(59px, 14vw, 88px);
+    }
+    .page-head figure {
+      width: min(90%, 340px);
+    }
+    dl > div {
+      gap: 14px;
+      padding-block: 24px;
+    }
+    .story h2 {
+      max-width: 16ch;
+    }
+    .education {
+      padding-top: 0;
+      border: 0;
+    }
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { gallery } from '../../data/projects';
+---
+
+<Base
+  title="Proyectos web freelance con Astro"
+  type="CollectionPage"
+  description="Sitios web que desarrollé con Astro para profesionales y empresas. Explora sus portadas, navegación móvil y tecnologías, con enlaces a los sitios públicos."
+>
+  <section class="wrap">
+    <header class="page-head">
+      <p class="label">Desarrollo freelance</p>
+      <h1 class="page-title">
+        Proyectos <span class="ink-blue">web.</span>
+      </h1>
+      <p>
+        Diseño y desarrollo sitios con Astro para profesionales y empresas. Cuido la navegación en móvil,
+        el rendimiento, los formularios y el SEO.
+      </p>
+    </header>
+    <ProjectGrid items={gallery} />
+  </section>
+  <ContactBand />
+</Base>
+<style>
+  section {
+    padding-bottom: var(--space);
+  }
+  .page-head p:last-child {
+    max-width: 55ch;
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Mascot from '../components/Mascot.astro';
+import Arrow from '../components/Arrow.astro';
+import { path } from '../data/site';
+---
+
+<Base
+  title="404 · Página no encontrada"
+  description="Esta página no está disponible. Vuelve al inicio o explora los casos de estudio de Miguel Ángel."
+  noindex
+>
+  <section class="wrap section">
+    <div>
+      <p class="label">Error 404</p>
+      <h1 class="page-title">
+        Esta página <span class="ink-blue">no existe.</span>
+      </h1>
+      <div class="actions">
+        <a class="btn" href={path()}>
+          Volver al inicio <Arrow direction="right" />
+        </a>
+        <a class="link" href={path('trabajo')}>
+          Ver casos <Arrow />
+        </a>
+      </div>
+    </div>
+    <Mascot animated={false} />
+  </section>
+</Base>
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 5%;
+  }
+  h1 {
+    font-size: clamp(50px, 7.5vw, 116px);
+    margin: 18px 0 36px;
+  }
+  @media (max-width: 760px) {
+    section {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+  }
+</style>

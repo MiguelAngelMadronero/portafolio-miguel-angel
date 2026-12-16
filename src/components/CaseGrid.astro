@@ -1,0 +1,121 @@
+---
+import type { CaseStudy } from '../data/work';
+import { path } from '../data/site';
+import Visual from './Visual.astro';
+import Arrow from './Arrow.astro';
+interface Props {
+  items: CaseStudy[];
+  heading?: 'h2' | 'h3';
+}
+const { items, heading: Heading = 'h2' } = Astro.props;
+---
+
+<div class="case-grid">
+  {items.map((item) => (
+    <article>
+      <a href={path('trabajo/' + item.slug)}>
+        <div class="artwork" data-reveal="image" data-art={path('trabajo/' + item.slug)}>
+          <Visual item={item} />
+        </div>
+        <div class="info">
+          <p class="label">
+            {item.number} &nbsp;/&nbsp; {item.category}
+          </p>
+          <Heading>{item.name}</Heading>
+          <span class="go">
+            <Arrow size={26} />
+          </span>
+        </div>
+        <p>{item.summary}</p>
+      </a>
+    </article>
+  ))}
+</div>
+<style>
+  .case-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(48px, 6vw, 108px) clamp(24px, 3vw, 60px);
+  }
+  a {
+    display: block;
+  }
+  .artwork {
+    border-radius: 12px;
+  }
+  .artwork :global(svg) {
+    transition: transform var(--reveal) var(--ease);
+  }
+  a:hover .artwork :global(svg) {
+    transform: scale(1.045);
+  }
+  .info {
+    position: relative;
+    padding-right: 60px;
+    margin-block: clamp(21px, 2vw, 35px) 12px;
+  }
+  .label {
+    letter-spacing: 0.065em;
+    margin-bottom: 12px;
+  }
+  .info :is(h2, h3) {
+    font-size: clamp(29px, 2.8vw, 48px);
+    line-height: 1.06;
+  }
+  a > p {
+    max-width: 55ch;
+    font-size: clamp(16px, 1.23vw, 21px);
+  }
+  .go {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    aspect-ratio: 1;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    transition:
+      background var(--fast),
+      color var(--fast),
+      border-color var(--fast);
+  }
+  a:hover .go {
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
+  }
+  @media (min-width: 761px) {
+    article:last-child:nth-child(odd) {
+      grid-column: 1/-1;
+    }
+    article:last-child:nth-child(odd) a {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 3vw;
+      align-items: end;
+    }
+    article:last-child:nth-child(odd) .artwork {
+      grid-row: span 2;
+      border: 1px solid var(--line);
+    }
+    article:last-child:nth-child(odd) a > p {
+      align-self: start;
+    }
+  }
+  @media (max-width: 760px) {
+    .case-grid {
+      grid-template-columns: 1fr;
+    }
+    .go {
+      width: 38px;
+    }
+    .go :global(.arrow) {
+      width: 21px;
+    }
+    .info {
+      padding-right: 44px;
+    }
+  }
+</style>

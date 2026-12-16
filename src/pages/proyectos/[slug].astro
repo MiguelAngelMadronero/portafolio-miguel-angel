@@ -1,0 +1,230 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import Next from '../../components/Next.astro';
+import { gallery, type Project } from '../../data/projects';
+import { path } from '../../data/site';
+export function getStaticPaths() {
+  return gallery.map((item, index) => ({
+    params: { slug: item.slug },
+    props: { item, next: gallery[(index + 1) % gallery.length] },
+  }));
+}
+interface Props {
+  item: Project;
+  next: Project;
+}
+const { item, next } = Astro.props;
+---
+
+<Base
+  title={item.name + ' · Desarrollo web con Astro'}
+  description={item.description}
+  type="CreativeWork"
+>
+  <article class="wrap">
+    <a class="link back" href={path('proyectos')}>
+      <Arrow direction="back" /> Todos los proyectos
+    </a>
+    <header>
+      <div>
+        <p class="label">Proyecto freelance</p>
+        <h1 class="page-title">
+          {item.name}<span class="ink-blue">.</span>
+        </h1>
+        <p class="lead">{item.description}</p>
+      </div>
+      {item.available ? (
+        <a class="btn" href={item.url} target="_blank" rel="noopener noreferrer">
+          Visitar sitio <span class="sr-only">{item.domain} (nueva pestaña)</span>
+          <Arrow />
+        </a>
+      ) : (
+        <p class="archived">
+          Proyecto de archivo
+          <br />
+          Dominio inactivo · {item.domain}
+        </p>
+      )}
+    </header>
+    <div
+      class:list={['desktop', 'artwork', { poster: !item.image }]}
+      data-art={path('proyectos/' + item.slug)}
+    >
+      {item.image ? (
+        <Image
+          src={item.image}
+          widths={[540, 840, 1120, 1440]}
+          sizes="(max-width:760px) 90vw, 80vw"
+          alt={item.alt}
+          loading="eager"
+          fetchpriority="high"
+          format="webp"
+          quality={90}
+        />
+      ) : (
+        <svg
+          viewBox="0 0 800 300"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          role="img"
+          aria-label="Recorrido conceptual de la masterclass a la compra en Hotmart"
+        >
+          <g transform="rotate(-8 215 150)">
+            <rect x="71" y="62" width="276" height="194" rx="12" fill="currentColor" />
+            <rect x="60" y="51" width="276" height="194" rx="12" fill="#fff" />
+            <path d="M62 88h272M82 70h3m16 0h3m16 0h3" />
+            <circle cx="198" cy="165" r="51" fill="#ffb29b" />
+            <path d="m187 143 32 22-32 22Z" fill="#fff" />
+          </g>
+          <path d="M365 160q50-54 119-20m-18-31 21 33-40 12" />
+          <g transform="rotate(9 620 160)">
+            <path d="M556 110h151l19 147H537Z" fill="currentColor" />
+            <path d="M547 101h151l19 147H528Z" fill="#ffb29b" />
+            <path d="M585 132V84a37 37 0 0 1 74 0v48" />
+            <path d="m597 184 18 18 32-37" stroke-width="12" />
+          </g>
+        </svg>
+      )}
+    </div>
+    <section class:list={['section', 'features', { compact: !item.mobile }]}>
+      {item.mobile && (
+        <div class="mobile" data-reveal="image">
+          <Image
+            src={item.mobile}
+            widths={[350, 560, 780]}
+            sizes="(max-width:760px) 65vw, 310px"
+            alt={'Vista móvil de la portada de ' + item.name}
+            format="webp"
+            quality={85}
+          />
+        </div>
+      )}
+      <div data-reveal>
+        <h2>
+          Diseño y navegación<span class="ink-blue">.</span>
+        </h2>
+        {item.details.map((detail) => (
+          <p>{detail}</p>
+        ))}
+        <h3 class="label">Tecnologías</h3>
+        <ul class="tags">
+          {item.stack.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+        {item.available && (
+          <a class="link" href={item.url} target="_blank" rel="noopener noreferrer">
+            {item.domain} <Arrow />
+            <span class="sr-only">(nueva pestaña)</span>
+          </a>
+        )}
+      </div>
+    </section>
+  </article>
+  <Next label="Siguiente proyecto" title={next.name} href={path('proyectos/' + next.slug)} />
+</Base>
+<style>
+  .back {
+    margin-top: clamp(24px, 3vw, 58px);
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    gap: 36px;
+    align-items: end;
+    padding-block: clamp(28px, 4vw, 78px) 48px;
+  }
+  h1 {
+    margin: 20px 0 24px;
+    font-size: clamp(50px, 7vw, 112px);
+  }
+  .btn {
+    flex-shrink: 0;
+  }
+  .desktop {
+    padding: 5.5%;
+    background: var(--sky);
+    border-radius: 12px;
+  }
+  .archived {
+    font-size: 16px;
+    flex: none;
+  }
+  .poster {
+    background: #ffe9c7;
+    color: #452715;
+    padding: 4%;
+  }
+  .poster svg {
+    width: 100%;
+    max-height: 360px;
+  }
+  .features.compact {
+    display: block;
+    max-width: 760px;
+    margin-inline: auto;
+  }
+  .desktop img,
+  .mobile img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .desktop img {
+    box-shadow: 0 8px 28px #14183e15;
+  }
+  .features {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 8%;
+    align-items: center;
+  }
+  .mobile {
+    justify-self: center;
+    width: min(100%, 310px);
+    border-radius: 34px;
+    border: 8px solid var(--ink);
+    overflow: hidden;
+  }
+  h2 {
+    font-size: clamp(40px, 4.5vw, 83px);
+    max-width: 14ch;
+    margin-bottom: 26px;
+  }
+  h3 {
+    margin-block: 32px 16px;
+  }
+  p + p {
+    margin-top: 20px;
+  }
+  .features .link {
+    margin-top: 24px;
+  }
+  @media (max-width: 760px) {
+    header {
+      flex-direction: column;
+      align-items: start;
+      gap: 22px;
+      padding-bottom: 32px;
+    }
+    h1 {
+      font-size: clamp(43px, 10.5vw, 74px);
+    }
+    .features {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .mobile {
+      width: min(75%, 290px);
+      grid-row: 2;
+    }
+    .desktop {
+      padding: 3.5%;
+    }
+  }
+</style>

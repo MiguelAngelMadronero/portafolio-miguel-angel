@@ -1,0 +1,268 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Mascot from '../components/Mascot.astro';
+import Arrow from '../components/Arrow.astro';
+import Stats from '../components/Stats.astro';
+import CaseGrid from '../components/CaseGrid.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { work } from '../data/work';
+import { projects } from '../data/projects';
+import { path } from '../data/site';
+import portrait from '../assets/profile.webp';
+const featured = projects.filter((project) =>
+  ['sentio-psicoterapia', 'blazing-soft-b2b'].includes(project.slug),
+);
+---
+
+<Base
+  title="Software Developer en Python y Django"
+  type="ProfilePage"
+  description="Soy Miguel Ángel Madroñero, Software Developer en Colombia. Desarrollo APIs REST con Django REST Framework, aplicaciones Full Stack y automatizaciones en Python."
+>
+  <section class="wrap hero" aria-labelledby="name">
+    <div class="hero-copy">
+      <p class="availability">
+        <span></span>Disponible para trabajar
+      </p>
+      <h1 id="name" class="page-title">
+        Miguel Ángel
+        <br />
+        <span>Madroñero.</span>
+      </h1>
+      <p class="intro-text">
+        <strong>Software Developer</strong> especializado en <strong>Python y Django.</strong> Desarrollo
+        aplicaciones web, APIs REST y automatizaciones desde Colombia.
+      </p>
+      <div class="actions">
+        <a class="btn" href={path('trabajo')}>
+          Ver mi trabajo <Arrow direction="right" size={21} />
+        </a>
+        <a class="link" href={path('sobre-mi')}>
+          Sobre mí <Arrow size={20} />
+        </a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <Mascot />
+    </div>
+  </section>
+
+  <Stats />
+
+  <section class="wrap section" id="trabajo">
+    <div class="section-heading">
+      <div>
+        <p class="label">Software en producción</p>
+        <h2>
+          Casos de estudio<span class="ink-blue">.</span>
+        </h2>
+      </div>
+      <a class="link" href={path('trabajo')}>
+        Ver todos los casos <Arrow direction="right" />
+      </a>
+    </div>
+    <CaseGrid items={work.slice(0, 2)} heading="h3" />
+  </section>
+
+  <section class="blue" id="sobre-mi">
+    <div class="wrap bio">
+      <div class="portrait" data-reveal="image">
+        <Image src={portrait} alt="Miguel Ángel Madroñero" width={321} height={370} quality={90} />
+      </div>
+      <div data-reveal>
+        <p class="label">Sobre mí</p>
+        <h2>De la interfaz a la base de datos.</h2>
+        <p>
+          Empecé por el frontend. Hoy trabajo también con los datos y las reglas que hay detrás de cada
+          pantalla. En Blazing Soft desarrollé funciones para reservar clases, seguir el progreso
+          académico y automatizar reportes.
+        </p>
+        <div class="actions">
+          <a class="btn light" href={path('experiencia')}>
+            Mi experiencia <Arrow />
+          </a>
+          <a class="link" href={path('sobre-mi')}>
+            Más sobre mí <Arrow />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="web">
+    <div class="section-heading">
+      <div>
+        <p class="label">Desarrollo freelance</p>
+        <h2>
+          Proyectos web<span class="ink-blue">.</span>
+        </h2>
+      </div>
+      <a class="link" href={path('proyectos')}>
+        Ver todos los proyectos <Arrow direction="right" />
+      </a>
+    </div>
+    <ProjectGrid items={featured} preview />
+  </section>
+  <div id="contacto">
+    <ContactBand />
+  </div>
+</Base>
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 53% 47%;
+    align-items: center;
+    padding-block: clamp(44px, 4.45vw, 92px) clamp(54px, 5.45vw, 104px);
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+  }
+  .availability {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 540;
+    letter-spacing: -0.015em;
+    font-size: clamp(14px, 1.1vw, 19px);
+    color: var(--ink);
+  }
+  .availability span {
+    height: 10px;
+    width: 10px;
+    margin-left: 4px;
+    background: #27ad63;
+    box-shadow: 0 0 0 5px #d9f1df;
+    border-radius: 50%;
+  }
+  .hero h1 {
+    margin: clamp(24px, 2.1vw, 42px) 0 clamp(24px, 2.2vw, 44px) -0.052em;
+    font-size: min(7.94vw, 139px);
+    font-weight: 735;
+    line-height: 0.97;
+    letter-spacing: -0.085em;
+    white-space: nowrap;
+    word-spacing: 0.055em;
+  }
+  .hero h1 span {
+    color: var(--blue);
+  }
+  .intro-text {
+    width: 91%;
+    max-width: 44ch;
+    font-size: clamp(18px, 1.47vw, 26px);
+    line-height: 1.5;
+    color: #404556;
+    letter-spacing: -0.022em;
+  }
+  .intro-text strong {
+    color: var(--ink);
+    font-weight: 680;
+  }
+  .hero .actions {
+    margin-top: clamp(28px, 2.5vw, 48px);
+  }
+  .hero-art {
+    width: 105%;
+    margin-left: -1%;
+  }
+  .bio {
+    display: grid;
+    grid-template-columns: 0.74fr 1.26fr;
+    gap: 8%;
+    align-items: center;
+    padding-block: var(--space);
+  }
+  .portrait {
+    width: min(100%, 321px);
+    margin: auto;
+    transform: rotate(-5deg);
+    border: 10px solid white;
+  }
+  .portrait img {
+    width: 100%;
+    height: auto;
+    filter: grayscale(1);
+  }
+  .bio h2 {
+    max-width: 15ch;
+    font-size: clamp(42px, 4.8vw, 84px);
+    margin: 20px 0 24px;
+  }
+  .bio p {
+    max-width: 52ch;
+  }
+  .bio .actions {
+    margin-top: 32px;
+  }
+  @media (min-width: 1700px) {
+    .hero-art {
+      width: 100%;
+    }
+  }
+  @media (max-width: 1060px) and (min-width: 761px) {
+    .hero h1 {
+      font-size: 8vw;
+    }
+    .intro-text {
+      font-size: 17px;
+      width: 99%;
+    }
+    .hero-art {
+      width: 104%;
+      margin: 0;
+    }
+    .hero .btn {
+      min-height: 50px;
+      padding-inline: 20px;
+    }
+    .hero {
+      padding-block: 54px 62px;
+    }
+  }
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: 1fr;
+      padding-block: 34px 26px;
+      gap: 28px;
+    }
+    .hero h1 {
+      font-size: min(15vw, 90px);
+      margin-block: 19px 21px;
+      line-height: 0.99;
+      letter-spacing: -0.081em;
+    }
+    .hero .actions {
+      margin-top: 23px;
+      gap: 26px;
+    }
+    .intro-text {
+      font-size: clamp(17px, 4.4vw, 21px);
+      width: 100%;
+      line-height: 1.45;
+    }
+    .hero-art {
+      width: min(96%, 422px);
+      margin-inline: auto;
+    }
+    .bio {
+      grid-template-columns: 1fr;
+      gap: 45px;
+    }
+    .portrait {
+      width: 69%;
+      max-width: 258px;
+    }
+    .bio .actions {
+      gap: 16px;
+    }
+  }
+  @media (max-width: 480px) {
+    .intro-text {
+      /* La fuente de respaldo puede ocupar una línea menos que DM Sans. */
+      min-block-size: 4lh;
+    }
+  }
+</style>

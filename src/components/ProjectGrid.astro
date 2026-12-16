@@ -1,0 +1,183 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+import { path } from '../data/site';
+import Arrow from './Arrow.astro';
+interface Props {
+  items: Project[];
+  preview?: boolean;
+}
+const { items, preview = false } = Astro.props;
+const Heading = preview ? 'h3' : 'h2';
+---
+
+<div class="projects">
+  {items.map((item, index) => (
+    <article class={item.slug}>
+      <a
+        class="plate artwork"
+        href={path('proyectos/' + item.slug)}
+        data-reveal="image"
+        data-art={path('proyectos/' + item.slug)}
+        aria-label={'Ver proyecto ' + item.name}
+      >
+        {item.image ? (
+          <Image
+            src={item.image}
+            alt={item.alt}
+            loading={!preview && index === 0 ? 'eager' : 'lazy'}
+            widths={[420, 680, 940, 1260]}
+            sizes="(max-width:760px) 85vw, 40vw"
+            format="webp"
+            quality={85}
+          />
+        ) : (
+          <div class="archive" aria-hidden="true">
+            <svg viewBox="0 0 400 250" fill="none" stroke="currentColor" stroke-width="1">
+              {Array.from({ length: 11 }, (_, n) => (
+                <ellipse
+                  cx="200"
+                  cy="125"
+                  rx="147"
+                  ry="102"
+                  transform={`rotate(${n * 7 - 35} 200 125)`}
+                />
+              ))}
+            </svg>
+            <span>Ale Ore</span>
+          </div>
+        )}
+      </a>
+      <div class="caption">
+        <Heading>
+          <a href={path('proyectos/' + item.slug)}>
+            {item.name} <Arrow size={25} />
+          </a>
+        </Heading>
+        {!preview && <p>{item.description}</p>}
+        <div class="tools">
+          <span>{item.stack.join(' · ')}</span>
+          {!preview &&
+            (item.available ? (
+              <a href={item.url} target="_blank" rel="noopener noreferrer">
+                Visitar sitio <Arrow size={17} />
+                <span class="sr-only"> de {item.name} (nueva pestaña)</span>
+              </a>
+            ) : (
+              <span>Dominio inactivo · {item.domain}</span>
+            ))}
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
+<style>
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(48px, 5.6vw, 94px) clamp(24px, 3vw, 56px);
+  }
+  .plate {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.48;
+    padding: 8.5%;
+    background: var(--tone, #e7e5f2);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .plate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px #10142a18;
+    transition: transform var(--reveal) var(--ease);
+  }
+  .projects article:hover img {
+    transform: scale(1.06);
+  }
+  .sara-contigo {
+    --tone: #f5d7de;
+  }
+  .psicologia-in-house {
+    --tone: #d7e4fa;
+  }
+  .sentio-psicoterapia {
+    --tone: #d4e1d1;
+  }
+  .deisy-alvarez {
+    --tone: #f0dccb;
+  }
+  .blazing-soft-b2b {
+    --tone: #c8cef5;
+  }
+  .ale-ore-psicologa {
+    --tone: #ffe9c7;
+  }
+  .archive {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset: 0;
+    color: #623419;
+  }
+  .plate {
+    position: relative;
+  }
+  .archive svg {
+    position: absolute;
+    height: 110%;
+    opacity: 0.38;
+  }
+  .archive span {
+    font:
+      italic 500 clamp(44px, 6vw, 99px)/1 Georgia,
+      serif;
+    letter-spacing: -0.075em;
+    position: relative;
+  }
+  .caption {
+    margin-top: 22px;
+  }
+  .caption :is(h2, h3) {
+    font-size: clamp(29px, 2.6vw, 44px);
+  }
+  .caption a:hover {
+    color: var(--blue);
+  }
+  .caption a:hover :global(.arrow) {
+    transform: translate(3px, -3px);
+  }
+  .caption p {
+    font-size: clamp(16px, 1.23vw, 21px);
+    max-width: 55ch;
+    margin-top: 13px;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: clamp(14px, 1.1vw, 18px);
+  }
+  .tools a {
+    color: var(--blue);
+    font-weight: 650;
+    padding-block: 6px;
+  }
+  @media (max-width: 760px) {
+    .projects {
+      grid-template-columns: 1fr;
+    }
+    .caption {
+      margin-top: 18px;
+    }
+    .tools {
+      gap: 7px 16px;
+    }
+  }
+</style>

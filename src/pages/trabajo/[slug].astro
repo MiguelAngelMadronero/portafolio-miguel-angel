@@ -1,0 +1,173 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import Next from '../../components/Next.astro';
+import Visual from '../../components/Visual.astro';
+import { work, type CaseStudy } from '../../data/work';
+import { path } from '../../data/site';
+export function getStaticPaths() {
+  return work.map((item, index) => ({
+    params: { slug: item.slug },
+    props: { item, next: work[(index + 1) % work.length] },
+  }));
+}
+interface Props {
+  item: CaseStudy;
+  next: CaseStudy;
+}
+const { item, next } = Astro.props;
+const sections = [
+  ['El contexto', item.context],
+  ['El problema', item.challenge],
+  ['Mi contribución', item.contribution],
+  ['Solución técnica', item.solution],
+  ['Decisiones de arquitectura', item.architecture],
+  ['Resultado', item.impact],
+];
+---
+
+<Base title={item.name} description={item.summary} type="Article">
+  <article class="wrap">
+    <a class="link back" href={path('trabajo')}>
+      <Arrow direction="back" /> Todos los casos
+    </a>
+    <header>
+      <div>
+        <p class="label">
+          Caso {item.number} &nbsp;/&nbsp; {item.category}
+        </p>
+        <h1 class="page-title">
+          {item.name}<span class="ink-blue">.</span>
+        </h1>
+        <p class="lead">{item.summary}</p>
+        <ul aria-label="Tecnologías" class="tags">
+          {item.stack.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      </div>
+      <figure>
+        <div class="artwork" data-art={path('trabajo/' + item.slug)}>
+          <Visual item={item} />
+        </div>
+        <figcaption>Ilustración conceptual del caso</figcaption>
+      </figure>
+    </header>
+    <div class="story">
+      <aside>
+        <p class="label">En producción</p>
+        <p>{item.title}</p>
+        <a class="link" href={path('experiencia')}>
+          Ver experiencia <Arrow />
+        </a>
+      </aside>
+      <div>
+        {sections.map(([label, text]) => (
+          <section data-reveal>
+            <h2>{label}</h2>
+            <p>{text}</p>
+          </section>
+        ))}
+      </div>
+    </div>
+  </article>
+  <Next label="Siguiente caso" title={next.name} href={path('trabajo/' + next.slug)} />
+</Base>
+<style>
+  .back {
+    margin-block: clamp(26px, 3vw, 58px) 0;
+  }
+  header,
+  .story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 6%;
+    padding-block: clamp(32px, 4vw, 78px) var(--space);
+  }
+  h1 {
+    font-size: clamp(48px, 5.2vw, 89px);
+    line-height: 1;
+    overflow-wrap: anywhere;
+    margin: 22px 0 26px;
+  }
+  .tags {
+    margin-top: 26px;
+  }
+  .artwork {
+    border-radius: 12px;
+  }
+  figcaption {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .story {
+    grid-template-columns: 1fr 1.65fr;
+    align-items: start;
+    border-top: 1px solid var(--line);
+  }
+  aside {
+    position: sticky;
+    top: 48px;
+  }
+  aside p:nth-child(2) {
+    font-weight: 640;
+    color: var(--ink);
+    font-size: clamp(30px, 3.25vw, 55px);
+    line-height: 1.06;
+    letter-spacing: -0.05em;
+    max-width: 16ch;
+    text-wrap: balance;
+    margin: 22px 0;
+  }
+  aside .link {
+    color: var(--blue);
+  }
+  .story section + section {
+    margin-top: 38px;
+    padding-top: 36px;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    font-size: clamp(30px, 2.65vw, 47px);
+    margin-bottom: 16px;
+    letter-spacing: -0.045em;
+  }
+  .story section:last-child h2 {
+    color: var(--blue);
+  }
+  .story section:last-child p {
+    color: var(--ink);
+    font-weight: 560;
+  }
+  @media (max-width: 940px) {
+    header {
+      grid-template-columns: 1fr;
+      gap: 38px;
+    }
+    h1 {
+      font-size: clamp(43px, 7.8vw, 70px);
+    }
+    figure {
+      max-width: 690px;
+    }
+  }
+  @media (max-width: 760px) {
+    .story {
+      grid-template-columns: 1fr;
+      gap: 42px;
+    }
+    aside {
+      position: static;
+    }
+    aside p:nth-child(2) {
+      max-width: 22ch;
+      margin-block: 14px 8px;
+    }
+    .story section + section {
+      margin-top: 27px;
+      padding-top: 27px;
+    }
+  }
+</style>

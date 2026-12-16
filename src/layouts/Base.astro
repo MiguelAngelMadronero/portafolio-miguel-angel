@@ -1,0 +1,172 @@
+---
+import '../styles/global.css';
+import '../styles/motion.css';
+import Header from '../components/Header.astro';
+import Intro from '../components/Intro.astro';
+import Footer from '../components/Footer.astro';
+import { author, base, path } from '../data/site';
+interface Props {
+  title: string;
+  description: string;
+  type?: 'ProfilePage' | 'WebPage' | 'ContactPage' | 'CollectionPage' | 'Article' | 'CreativeWork';
+  noindex?: boolean;
+}
+const { title, description, type = 'WebPage', noindex = false } = Astro.props;
+const fullTitle = `${title} | ${author.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const home = new URL(path(), Astro.site).href;
+const image = new URL(base + '/social.png', Astro.site).href;
+const profileId = home + '#miguel';
+const person = {
+  '@type': 'Person',
+  '@id': profileId,
+  name: author.name,
+  jobTitle: 'Software Developer',
+  url: home,
+  sameAs: [author.linkedin, author.github],
+  knowsAbout: [
+    'Python',
+    'Django',
+    'Django REST Framework',
+    'APIs REST',
+    'PostgreSQL',
+    'Automatización',
+    'Desarrollo Full Stack',
+    'React',
+    'Astro',
+  ],
+};
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    person,
+    { '@type': 'WebSite', '@id': home + '#website', url: home, name: author.name, inLanguage: 'es-CO' },
+    {
+      '@type': type,
+      name: title,
+      description,
+      url: canonical,
+      image,
+      inLanguage: 'es-CO',
+      author: { '@id': profileId },
+      isPartOf: { '@id': home + '#website' },
+      ...(type === 'ProfilePage' ? { mainEntity: { '@id': profileId } } : {}),
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={author.name} />
+    <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={base + '/fonts/dm-sans.woff2'}
+      crossorigin="anonymous"
+    />
+    <link rel="icon" type="image/svg+xml" href={base + '/favicon.svg'} />
+    <meta name="theme-color" content="#f9f8f4" />
+    <meta property="og:type" content={type === 'Article' ? 'article' : 'website'} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={author.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Miguel Ángel Madroñero, Software Developer en Colombia" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    {!noindex && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+    )}
+    <style
+      is:inline
+      set:html={`@font-face{font-family:"DM Sans";src:url("${base}/fonts/dm-sans.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}`}
+    />
+    <!-- Before first paint. Without scripting the document simply renders normally. -->
+    {!noindex && <script is:inline>
+      try {
+        const key = 'ma:welcome';
+        if (
+          !sessionStorage.getItem(key) &&
+          !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+          !location.hash
+        ) {
+          document.documentElement.dataset.welcome = '';
+          // Start the backup timer at paint, even when styles or parsing were slow.
+          document.addEventListener('DOMContentLoaded', () => {
+            requestAnimationFrame(() => {
+              setTimeout(() => document.documentElement.removeAttribute('data-welcome'), 1550);
+            });
+          }, { once: true });
+        }
+        sessionStorage.setItem(key, 'seen');
+      } catch {
+        /* Storage is optional. */
+      }
+    </script>}
+    <script is:inline>
+      // Select only the art shared with the other document, including history restores.
+      function shareArtwork(transition, other) {
+        if (!transition || !other?.url) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          transition.skipTransition();
+          return;
+        }
+        const destination = new URL(other.url).pathname;
+        const art = [...document.querySelectorAll('[data-art]')].find((el) => {
+          const detail = el.dataset.art;
+          return (
+            detail === destination ||
+            (detail === location.pathname &&
+              (destination === new URL('../', location.href).pathname ||
+                destination === document.querySelector('.logo').pathname))
+          );
+        });
+        if (!art) return;
+        art.style.viewTransitionName = 'selected-art';
+        transition.finished.finally(() => art.style.removeProperty('view-transition-name'));
+      }
+      addEventListener('pageswap', (event) => {
+        const menu = document.querySelector('.mobile-nav');
+        if (menu) menu.open = false;
+        shareArtwork(event.viewTransition, event.activation?.entry);
+      });
+      addEventListener('pagereveal', (event) => {
+        const nav = Reflect.get(window, 'navigation');
+        if (!event.viewTransition || !nav?.activation?.from) return;
+        shareArtwork(event.viewTransition, nav.activation.from);
+        const root = document.documentElement;
+        if (nav.activation.from.index > nav.currentEntry.index) root.dataset.back = '';
+        event.viewTransition.finished.finally(() => root.removeAttribute('data-back'));
+      });
+    </script>
+  </head>
+  <body>
+    {!noindex && <Intro />}
+    <a class="skip" href="#main">
+      Saltar al contenido
+    </a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

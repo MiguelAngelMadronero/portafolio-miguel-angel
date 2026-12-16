@@ -1,0 +1,63 @@
+---
+import { path, author } from '../data/site';
+import Arrow from './Arrow.astro';
+---
+
+<section class="blue band">
+  <div class="wrap" data-reveal>
+    <div>
+      <p class="label">Contacto</p>
+      <h2>¿Hablamos?</h2>
+      <a class="email" href={'mailto:' + author.email}>
+        {author.email}
+      </a>
+    </div>
+    <a class="round" href={path('contacto')} aria-label="Ir a la página de contacto">
+      <Arrow size={72} />
+    </a>
+  </div>
+</section>
+<style>
+  .wrap {
+    padding-block: clamp(54px, 6.3vw, 110px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  h2 {
+    font-size: clamp(42px, 9.5vw, 164px);
+    margin-block: 16px 24px;
+    letter-spacing: -0.075em;
+  }
+  .email {
+    font-size: clamp(17px, 1.7vw, 30px);
+    letter-spacing: -0.03em;
+    border-bottom: 1px solid;
+  }
+  .email:hover {
+    color: var(--lime);
+  }
+  .round {
+    width: clamp(64px, 11.5vw, 180px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: white;
+    color: var(--blue);
+    transition:
+      transform var(--short) var(--ease),
+      background var(--short);
+    flex: none;
+  }
+  .round :global(svg) {
+    width: 56%;
+    height: auto;
+    stroke-width: 1.5;
+  }
+  .round:hover {
+    background: var(--lime);
+    transform: rotate(10deg);
+  }
+</style>
