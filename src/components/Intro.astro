@@ -1,104 +1,75 @@
----
-import Mark from './Mark.astro';
----
-
-<div class="welcome" aria-hidden="true">
-  <svg class="curtain" viewBox="0 0 100 110" preserveAspectRatio="none">
-    <path d="M0 0H100V104Q77 97 52 104T0 104Z" fill="var(--deep)" />
-    <path d="M0 0H100V100Q77 93 52 100T0 100Z" fill="var(--blue)" />
+﻿<div class="welcome" aria-hidden="true">
+  <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" fill="none">
+    <!-- La vuelta exterior cubre los bordes. La interior revela la portada. -->
+    <path
+      d="M-95 187
+         C235 -137 1140 -155 1050 498
+         C963 1148 215 1156 10 848
+         C-196 539 84 187 464 187
+         C845 187 880 498 707 700
+         C534 905 265 831 221 720
+         C177 608 239 438 495 438
+         C751 438 989 681 1066 1068"
+      pathLength="1"
+      stroke="#0038ff"
+      stroke-width="390"
+      stroke-linecap="round"
+      stroke-dasharray="1 1.2"
+    />
   </svg>
-  <div class="signature">
-    <Mark />
-  </div>
 </div>
+
 <style>
   .welcome {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 100;
+    overflow: hidden;
     pointer-events: none;
-    color: white;
+    background: #0038ff;
   }
-  .curtain {
-    position: absolute;
+  svg {
+    display: block;
     width: 100%;
-    height: 118%;
-    top: -3%;
-    left: 0;
-  }
-  .signature {
-    width: clamp(145px, 21vw, 330px);
-    display: flex;
-    position: relative;
+    height: 100%;
   }
   @media (prefers-reduced-motion: no-preference) {
     :global(html[data-welcome]) .welcome {
-      display: grid;
-      place-items: center;
-      animation: sweep var(--intro) cubic-bezier(0.76, 0, 0.22, 1) both;
+      display: block;
+      view-transition-name: welcome-stroke;
+      animation: uncover var(--intro-hold) step-end forwards,
+                 dismiss var(--intro) step-end forwards;
     }
-    .signature {
-      animation: stamp var(--intro) var(--ease) both;
-    }
-    .signature :global(path) {
-      stroke-dasharray: 185;
-      animation: write var(--intro) var(--ease) both;
-    }
-    .signature :global(circle) {
-      fill: var(--lime);
-      transform-origin: 91px 31px;
-      animation: dot var(--intro) var(--ease) both;
+    path {
+      animation: unwind var(--intro-unwind) var(--intro-hold) both;
     }
     .welcome:has(~ :focus-within) {
       visibility: hidden !important;
     }
   }
-  @keyframes sweep {
-    0%,
-    46% {
-      transform: translateY(0);
-    }
-    99%,
-    100% {
-      transform: translateY(-120%);
-    }
-    100% {
-      visibility: hidden;
-    }
+  @keyframes uncover {
+    to { background: transparent; }
   }
-  @keyframes stamp {
+  /* Dos segmentos cuadráticos para acelerar y frenar el extremo del trazo. */
+  @keyframes unwind {
     from {
-      transform: translateY(14%) rotate(-9deg) scale(0.8);
-    }
-    45% {
-      transform: none;
-    }
-    79%,
-    to {
-      transform: translateY(-35%) rotate(4deg);
-    }
-  }
-  @keyframes write {
-    from {
-      stroke-dashoffset: 124;
-    }
-    45%,
-    to {
       stroke-dashoffset: 0;
+      stroke-width: 390;
+      animation-timing-function: cubic-bezier(.333333, 0, .666667, .333333);
+    }
+    50% {
+      stroke-dashoffset: -.5;
+      stroke-width: 227.5;
+      animation-timing-function: cubic-bezier(.333333, .666667, .666667, 1);
+    }
+    to {
+      stroke-dashoffset: -1;
+      stroke-width: 65;
     }
   }
-  @keyframes dot {
-    0%,
-    24% {
-      transform: scale(0);
-    }
-    40% {
-      transform: scale(1.4);
-    }
-    49%,
-    to {
-      transform: scale(1);
-    }
+  @keyframes dismiss {
+    from { visibility: visible; }
+    to { visibility: hidden; }
   }
 </style>

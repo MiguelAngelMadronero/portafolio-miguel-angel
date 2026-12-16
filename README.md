@@ -44,7 +44,7 @@ El retrato procede del [portafolio anterior](https://miguelangelmadronero.github
 
 ## Movimiento y accesibilidad
 
-La bienvenida se reproduce una vez por sesión de pestaña. Abre una pestaña nueva directamente en la URL para verla otra vez. La navegación a una sección con fragmento, el movimiento reducido y el bloqueo de almacenamiento omiten la bienvenida. La capa parte oculta, no intercepta clics y su propia animación CSS la retira. Un temporizador de respaldo elimina la activación.
+La entrada SVG dura 1,65 s al abrir o recargar el sitio y 0,95 s al navegar desde una página del mismo origen. Los enlaces con fragmento, el historial y la preferencia de movimiento reducido omiten la entrada. La capa parte oculta, no intercepta clics y su propia animación CSS la retira. Un temporizador de respaldo elimina la activación.
 
 La navegación usa enlaces HTML y View Transitions entre documentos compatibles. Solo la ilustración o captura correspondiente al detalle se comparte entre vistas. El historial del navegador gestiona la posición de lectura. El observador de aparición se desconecta en `pagehide`. Los navegadores sin soporte conservan la navegación normal.
 

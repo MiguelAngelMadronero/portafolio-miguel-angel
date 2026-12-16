@@ -3,7 +3,9 @@
   --fast: 190ms;
   --short: 360ms;
   --reveal: 680ms;
-  --intro: 1200ms;
+  --intro-hold: 400ms;
+  --intro-unwind: 1250ms;
+  --intro: calc(var(--intro-hold) + var(--intro-unwind));
   --gesture: 850ms;
   --stagger: 90ms;
 }
@@ -22,57 +24,31 @@
     transform: none;
   }
 }
-@keyframes enter-page {
-  from {
-    clip-path: ellipse(0 90% at 110% 60%);
-  }
-  to {
-    clip-path: ellipse(135% 130% at 110% 60%);
-  }
+html[data-welcome='short'] {
+  --intro-hold: 0ms;
+  --intro-unwind: 950ms;
+  --intro: calc(var(--intro-hold) + var(--intro-unwind));
 }
-@keyframes exit-page {
-  to {
-    transform: translateX(-4%);
-    opacity: 0;
-  }
-}
-@keyframes previous-page {
-  from {
-    clip-path: ellipse(0 90% at -10% 60%);
-  }
-  to {
-    clip-path: ellipse(135% 130% at -10% 60%);
-  }
-}
-@keyframes exit-previous {
-  to {
-    transform: translateX(4%);
-    opacity: 0;
-  }
-}
+
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition {
-    background: var(--blue);
-  }
+  /* Keep the document still while the SVG uncovers the new page. */
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    mix-blend-mode: normal;
-  }
-  ::view-transition-old(root) {
-    animation: exit-page var(--short) ease-out both;
-  }
-  ::view-transition-new(root) {
-    animation: enter-page var(--short) cubic-bezier(0.45, 0, 0.22, 1) both;
-  }
-  :root[data-back]::view-transition-new(root) {
-    animation-name: previous-page;
-  }
-  :root[data-back]::view-transition-old(root) {
-    animation-name: exit-previous;
+    animation-duration: 140ms;
   }
   ::view-transition-group(masthead) {
     z-index: 5;
     animation-duration: var(--short);
+  }
+  ::view-transition-group(welcome-stroke) {
+    z-index: 100;
+    pointer-events: none;
+  }
+  ::view-transition-new(welcome-stroke) {
+    animation: none;
+  }
+  ::view-transition-old(welcome-stroke) {
+    display: none;
   }
   ::view-transition-group(selected-art) {
     animation-duration: calc(var(--short) + var(--stagger));

@@ -98,24 +98,26 @@ const schema = {
     />
     <!-- Before first paint. Without scripting the document simply renders normally. -->
     {!noindex && <script is:inline>
-      try {
-        const key = 'ma:welcome';
-        if (
-          !sessionStorage.getItem(key) &&
-          !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-          !location.hash
-        ) {
-          document.documentElement.dataset.welcome = '';
-          // Start the backup timer at paint, even when styles or parsing were slow.
-          document.addEventListener('DOMContentLoaded', () => {
-            requestAnimationFrame(() => {
-              setTimeout(() => document.documentElement.removeAttribute('data-welcome'), 1550);
-            });
-          }, { once: true });
-        }
-        sessionStorage.setItem(key, 'seen');
-      } catch {
-        /* Storage is optional. */
+      const visit = performance.getEntriesByType('navigation')[0]?.type;
+      if (
+        visit !== 'back_forward' &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        !location.hash
+      ) {
+        const root = document.documentElement;
+        const internal = visit === 'navigate' && document.referrer.startsWith(location.origin + '/');
+        root.dataset.welcome = internal ? 'short' : 'full';
+        const clearWelcome = () => root.removeAttribute('data-welcome');
+        document.addEventListener('DOMContentLoaded', () => {
+          const layer = document.querySelector('.welcome');
+          layer?.addEventListener('animationend', (event) => {
+            if (event.target === layer && getComputedStyle(layer).visibility === 'hidden') {
+              clearWelcome();
+            }
+          });
+          // Backup for interrupted animations and slow first paints.
+          requestAnimationFrame(() => setTimeout(clearWelcome, 2100));
+        }, { once: true });
       }
     </script>}
     <script is:inline>
@@ -149,9 +151,6 @@ const schema = {
         const nav = Reflect.get(window, 'navigation');
         if (!event.viewTransition || !nav?.activation?.from) return;
         shareArtwork(event.viewTransition, nav.activation.from);
-        const root = document.documentElement;
-        if (nav.activation.from.index > nav.currentEntry.index) root.dataset.back = '';
-        event.viewTransition.finished.finally(() => root.removeAttribute('data-back'));
       });
     </script>
   </head>
